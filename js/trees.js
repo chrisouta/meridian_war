@@ -1,0 +1,8 @@
+// Where every tree and plant of the museum of war and weapons stands: [x, y, z, turn, size]. greenery.js plants them, the scene builder makes the trunks solid.
+export const rnd = s => { let a = s * 7919 + 13; return () => (a = (a * 16807) % 2147483647) / 2147483647; };
+export function planting() { const r = rnd(61), oak = [], maple = [], ced = []; for (const s of [-1, 1]) for (const [x, z, k, t] of [[14.5, 77, .9, 0], [21.5, 72.5, 1.0, 1], [30.5, 43, .95, 0], [41, 51, 1.1, 1], [34.5, 59, 1.0, 0], [47, 63, 1.15, 0], [36, 73, 1.1, 1], [50, 78, 1.1, 2], [55, 47, 1.1, 0], [61, 32, 1.0, 2]]) [oak, maple, ced][t].push([s * (x + r() * .8), -1.6, z + r() * .8, r() * 6.28, k]);
+  const cz = -3.7, small = [], low = []; for (const a of [-1, 1]) for (const b of [-1, 1]) { small.push([a * 9.1, .06, cz + b * 8.9, r() * 6.28, .42]); for (let i = 0; i < 4; i++) { const t = i * 1.571 + .785; low.push([a * 9.1 + Math.cos(t) * .8, .05, cz + b * 8.9 + Math.sin(t) * .8, r() * 6.28, .45]); } }
+  return [['oak', 'P', oak], ['maple', 'P', maple], ['cedar', 'P', ced], ['shrub', 'P', POTS.P.map(([x, z], i) => [x, -.62, z, i * 1.7, .8])], ['pachira', 'V', POTS.V.map(([x, z], i) => [x, .62, z, i * 1.7, .95])], ['oak2', 'CB', small], ['shrubb', 'CB', low], ['shrub', 'CB', POTS.CB.map(([x, z], i) => [x, .58, z, i * 1.4, .5])]]; }
+export const POTS = { P: [[-19.8, 15.2], [19.8, 15.2], [-34.2, 15.2], [34.2, 15.2]], V: [[-12.1, 21.1], [12.1, 13.6], [-12.1, 13.8]], CB: [[-15.2, 11.2], [15.2, 11.2], [-15.2, -18.6], [15.2, -18.6]] };
+// how thick a trunk is where people walk, for size 1
+export const TRUNK = { oak: .3, oak2: .3, cedar: .35, maple: .16 };
